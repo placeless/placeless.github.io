@@ -407,7 +407,7 @@ a:focus-visible,
   --syn-func: #d2a8ff;
 }
 
-/* TODO: Audit whether dimming every image in dark mode harms UI screenshots. */
+/* Soften bright images on dark backgrounds without altering hues. */
 .dark-mode img {
   opacity: 0.85;
 }
@@ -594,17 +594,13 @@ summary + .highlight {
 
   .post-meta a svg,
   #toggle-lights svg {
-    margin-right: 0 !important;
+    margin-right: 0;
   }
 
-  /* TODO: Verify full-bleed code blocks against older code-heavy posts. */
-  div.highlight {
-    left: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    position: relative;
-    right: 50%;
-    width: 100vw;
+  .post-content > .highlighter-rouge > div.highlight,
+  .post-content > div.highlight {
+    margin-left: calc(var(--space-half) * -1);
+    margin-right: calc(var(--space-half) * -1);
   }
 }
 
@@ -617,16 +613,6 @@ summary + .highlight {
     margin: 0 auto;
     padding: 60px 0;
     width: var(--article-width);
-  }
-
-  /* TODO: Remove this if dark-mode code spacing is proven identical without it. */
-  .dark-mode div.highlight {
-    margin: 0 !important;
-  }
-
-  div.highlight {
-    margin-left: 0;
-    margin-right: 0;
   }
 
   div.highlight > pre {

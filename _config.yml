@@ -33,3 +33,4 @@ exclude:
   - docs/
   - mise.toml
   - README.md
+  - scripts/
