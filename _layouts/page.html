@@ -13,7 +13,7 @@ layout: default
     </nav>
   </header>
   <div class="post-content">
-    {{ content }}
+    {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
   </div>
 
 </article>

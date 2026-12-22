@@ -12,9 +12,8 @@
       const links = document.getElementsByTagName("a");
       for (const link of links) {
         if (
-          link.origin &&
-          link.origin !== origin &&
-          link.protocol !== "mailto:"
+          (link.protocol === "http:" || link.protocol === "https:") &&
+          link.origin !== origin
         ) {
           link.setAttribute("target", "_blank");
           link.setAttribute("rel", "noopener noreferrer");
@@ -40,16 +39,37 @@
       // dark mode
       const root = document.documentElement;
       const toggleLights = document.getElementById("toggle-lights");
+      const syncToggleState = () => {
+        if (toggleLights) {
+          toggleLights.setAttribute("aria-pressed", String(root.classList.contains("dark-mode")));
+        }
+      };
+      syncToggleState();
+
       if (toggleLights) {
-        toggleLights.setAttribute("aria-pressed", String(root.classList.contains("dark-mode")));
         toggleLights.addEventListener("click", () => {
           root.classList.toggle("dark-mode");
           const hasClass = root.classList.contains("dark-mode");
           try {
             localStorage.setItem("lights", String(!hasClass));
           } catch (e) {}
-          toggleLights.setAttribute("aria-pressed", String(hasClass));
+          syncToggleState();
         });
+      }
+
+      const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+      const handleSchemeChange = (event) => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("lights");
+        } catch (e) {}
+        if (saved === null) {
+          root.classList.toggle("dark-mode", event.matches);
+          syncToggleState();
+        }
+      };
+      if (typeof colorSchemeQuery.addEventListener === "function") {
+        colorSchemeQuery.addEventListener("change", handleSchemeChange);
       }
     </script>
 

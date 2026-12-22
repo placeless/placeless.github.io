@@ -22,7 +22,6 @@
   --color-table-header-bg: rgba(0, 0, 0, 0.015);
   --color-bg: #fff;
   --color-surface: #f7f7f7;
-  --color-image-bg: transparent;
   --color-code-bg: var(--color-surface);
   --color-dark-bg: #202124;
   --color-dark-text: #bdc1c6;
@@ -228,7 +227,7 @@ blockquote > :last-child {
 
 hr {
   border: 0 none;
-  border-bottom: 1px solid var(--color-muted);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 cite {
@@ -398,7 +397,9 @@ a:focus-visible,
   --color-muted: #9aa0a6;
   --color-link: #d2d6dc;
   --color-link-underline: rgba(255, 255, 255, 0.28);
-  --color-border: var(--color-muted);
+  --color-border: #3c4043;
+  --color-rule: #5f6368;
+  --color-table-header-bg: rgba(255, 255, 255, 0.03);
   --color-code-bg: var(--color-dark-code);
   --syn-comment: #8b949e;
   --syn-keyword: #c586c0;

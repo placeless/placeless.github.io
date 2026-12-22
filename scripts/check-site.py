@@ -62,6 +62,8 @@ LEGACY_POST_FILENAMES = frozenset(
 )
 
 TITLE_RE = re.compile(r"<title(?:\s[^>]*)?>.*?</title>", re.IGNORECASE | re.DOTALL)
+IMG_TAG_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+CSS_VAR_DEF_RE = re.compile(r"(--[a-z0-9-]+)\s*:")
 MD_LOCAL_IMG_RE = re.compile(r"!\[[^\]]*\]\((/files/[^)\n]+)\)")
 MD_OPTIONAL_TITLE_RE = re.compile(r"""\s+(?:"[^"]*"|'[^']*')$""")
 HTML_LOCAL_SRC_RE = re.compile(r"""src\s*=\s*["'](/files/[^"']+)["']""", re.IGNORECASE)
@@ -205,6 +207,46 @@ def check_local_file_refs() -> tuple[list[str], str]:
     return errors, f"{ref_count} local /files/ refs across {len(sources)} files"
 
 
+def check_css_hygiene() -> tuple[list[str], str]:
+    css_path = ROOT / "css/main.css"
+    if not css_path.is_file():
+        return ["Missing css/main.css"], "missing"
+
+    css = css_path.read_text(encoding="utf-8", errors="replace")
+    errors: list[str] = []
+    if "!important" in css:
+        errors.append("css/main.css contains `!important`")
+    if "TODO" in css:
+        errors.append("css/main.css contains `TODO`")
+
+    defined = sorted(set(CSS_VAR_DEF_RE.findall(css)))
+    for var_name in defined:
+        if f"var({var_name})" not in css:
+            errors.append(f"css/main.css defines unused custom property `{var_name}`")
+
+    return errors, f"{len(defined)} CSS variables used, 0 TODO / !important"
+
+
+def check_lazy_images() -> tuple[list[str], str]:
+    targets = sorted((SITE / "blog").glob("*.html"))
+    for rel in ("projects.html", "about/index.html", "404.html"):
+        p = SITE / rel
+        if p.is_file():
+            targets.append(p)
+
+    errors: list[str] = []
+    total_imgs = 0
+    for html_path in targets:
+        rel = html_path.relative_to(SITE).as_posix()
+        text = html_path.read_text(encoding="utf-8", errors="replace")
+        for tag in IMG_TAG_RE.findall(text):
+            total_imgs += 1
+            if 'loading="lazy"' not in tag or 'decoding="async"' not in tag:
+                errors.append(f"_site/{rel}: image missing lazy/async attrs: {tag[:80]}")
+
+    return errors, f"{total_imgs} images checked with lazy/async attrs"
+
+
 def main() -> int:
     start = time.perf_counter()
 
@@ -223,6 +265,8 @@ def main() -> int:
         ("RSS feed.xml integrity", check_feed_xml),
         ("Post filename convention", check_post_filenames),
         ("Local /files/ references", check_local_file_refs),
+        ("CSS hygiene", check_css_hygiene),
+        ("Lazy image attributes", check_lazy_images),
     )
 
     failed_checks = 0

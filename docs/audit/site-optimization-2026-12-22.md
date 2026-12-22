@@ -55,8 +55,7 @@ layout/include filenames, and the Cloudflare Worker proxied `/js/cf.js` beacon.
 
 ## Changes Made
 
-- **`_config.yml`**: Updated site `title` to `藤香扑鼻` and added `exclude:` for `AGENTS.md`, `docs/`, `mise.toml`, and
-  `README.md` (keeping `CNAME` intact).
+- **`_config.yml`**: Updated site `title` to `藤香扑鼻` and added `exclude:` for `AGENTS.md`, `docs/`, `mise.toml`, `README.md`, and `scripts/` (keeping `CNAME` intact).
 - **`feed.xml`**: Rewrote root-relative `src="/` and `href="/` inside
   `<description>` to `{{ site.url }}{{ site.baseurl }}/` before `xml_escape`,
   preserving line-1 XML declaration.
@@ -65,10 +64,19 @@ layout/include filenames, and the Cloudflare Worker proxied `/js/cf.js` beacon.
   the existing `"lights"` localStorage key, and changed `{% seo %}` to
   `{% seo title=false %}`.
 - **`_layouts/default.html`**: Added `page.lang` fallback on `<html>`, replaced
-  `<div class="page-content" id="article">` with `<main>`, and updated the
-  `#toggle-lights` handler to toggle `document.documentElement`.
+  `<div class="page-content" id="article">` with `<main>`, updated the
+  `#toggle-lights` handler to toggle `document.documentElement`, added live
+  `prefers-color-scheme` change tracking when no manual override is saved, and
+  tightened outbound link detection to `http:` / `https:`.
+- **`_layouts/post.html`, `_layouts/page.html`**: Added zero-plugin Liquid
+  `loading="lazy" decoding="async"` injection for rendered `<img>` tags without
+  modifying any post source files.
 - **`_includes/nav.html`, `_layouts/page.html`**: Replaced `<p class="post-meta">`
   with `<nav class="post-meta" aria-label="Site navigation">`.
+- **`scripts/check-site.py`**: Added zero-dependency Python 3 verification
+  script (9 checks covering excludes, artifacts/CSS sync, single `<title>`,
+  homepage markers, RSS validity/absolute URLs, future post ASCII slug naming,
+  local `/files/` integrity, CSS hygiene, and lazy/async image attributes).
 - **`index.html`**: Added minimalist `<header class="post-header">` with
   `<h1 class="post-title">{{ site.title }}</h1>` and navigation links
   (`Projects`, `Running`, `RSS`, `Email`, `Theme`; `/about/` kept intact but hidden from nav).
