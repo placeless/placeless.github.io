@@ -2,27 +2,36 @@
 
 /* Tokens */
 :root {
+  color-scheme: light;
   --font-serif:
-    "source-han-serif-sc", "Source Han Serif SC", "Source Han Serif CN",
-    "Source Han Serif TC", "Source Han Serif TW", "Source Han Serif",
-    "PingFang SC", "Hiragino Sans GB", "Songti SC", "Microsoft YaHei", serif;
+    "Iowan Old Style", "Palatino Linotype", Georgia, "source-han-serif-sc",
+    "Source Han Serif SC", "Source Han Serif CN", "Source Han Serif TC",
+    "Source Han Serif TW", "Source Han Serif", "Songti SC",
+    "Noto Serif CJK SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
     Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   --font-mono: "SF Mono", Consolas, "Liberation Mono", Menlo, Courier, monospace;
   --color-text: #333;
   --color-text-soft: hsl(0, 0%, 30%);
-  --color-muted: #828282;
+  --color-muted: #666;
+  --color-link: #4a4a4a;
+  --color-link-underline: rgba(0, 0, 0, 0.25);
   --color-border: #e8e8e8;
   --color-rule: #d8d8d8;
   --color-table-header-bg: rgba(0, 0, 0, 0.015);
   --color-bg: #fff;
   --color-surface: #f7f7f7;
-  --color-image-bg: var(--color-surface);
+  --color-image-bg: transparent;
   --color-code-bg: var(--color-surface);
   --color-dark-bg: #202124;
   --color-dark-text: #bdc1c6;
   --color-dark-code: #303134;
+  --syn-comment: #6a737d;
+  --syn-keyword: #a626a4;
+  --syn-string: #22863a;
+  --syn-number: #005cc5;
+  --syn-func: #6f42c1;
   --content-width: 800px;
   --article-width: 700px;
   --space: 40px;
@@ -33,6 +42,11 @@
 }
 
 /* Reset and base type */
+html {
+  background-color: var(--color-bg);
+  scrollbar-gutter: stable;
+}
+
 body,
 h1,
 h2,
@@ -61,7 +75,6 @@ body {
   font-feature-settings: "kern" 1;
   font-kerning: normal;
   line-height: 2;
-  text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -96,6 +109,7 @@ h4,
 h5,
 h6 {
   font-weight: 700;
+  line-height: 1.4;
 }
 
 strong {
@@ -123,19 +137,25 @@ details {
 }
 
 /* Links */
-a {
-  color: var(--color-muted);
+a,
+a:visited {
+  color: var(--color-link);
   text-decoration: none;
   word-wrap: break-word;
 }
 
-a:visited {
-  color: var(--color-muted);
+a:hover {
+  color: var(--color-text);
 }
 
-a:hover {
-  color: var(--color-muted);
-  text-decoration: none;
+.post-content a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-link-underline);
+  text-underline-offset: 3px;
+}
+
+.post-content a:hover {
+  text-decoration-color: currentColor;
 }
 
 /* Lists */
@@ -223,10 +243,11 @@ kbd {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 0.7em;
+  line-height: 1.6;
+  min-width: 1.4em;
   padding: 0 4px;
   text-align: center;
   vertical-align: middle;
-  width: 1.4em;
 }
 
 abbr[title] {
@@ -236,28 +257,29 @@ abbr[title] {
 /* Code and tables */
 pre {
   background-color: var(--color-code-bg);
-  font: 12px var(--font-mono);
+  font-family: var(--font-mono);
   font-size: 85%;
   line-height: 1.45;
   overflow: auto;
   padding: 16px;
-  text-overflow: clip ellipsis;
 }
 
 code {
   background-color: var(--color-code-bg);
-  font: 12px var(--font-mono);
+  border-radius: 3px;
+  font-family: var(--font-mono);
   font-size: 85%;
   line-height: 1.45;
-  overflow: auto;
+  overflow-wrap: break-word;
   padding: 1px 5px;
-  text-overflow: clip ellipsis;
 }
 
 pre > code {
+  background-color: transparent;
   border: 0;
-  padding-left: 0;
-  padding-right: 0;
+  font-size: 1em;
+  overflow-wrap: normal;
+  padding: 0;
 }
 
 table {
@@ -343,7 +365,7 @@ table.dataframe thead tr:not(:first-child) td {
   vertical-align: baseline;
 }
 
-.post-meta a:focus-visible,
+a:focus-visible,
 #toggle-lights:focus-visible {
   outline: 2px solid var(--color-muted);
   outline-offset: 3px;
@@ -369,16 +391,24 @@ table.dataframe thead tr:not(:first-child) td {
 
 /* Dark mode */
 .dark-mode {
+  color-scheme: dark;
   --color-bg: var(--color-dark-bg);
   --color-text: var(--color-dark-text);
   --color-text-soft: var(--color-dark-text);
+  --color-muted: #9aa0a6;
+  --color-link: #d2d6dc;
+  --color-link-underline: rgba(255, 255, 255, 0.28);
   --color-border: var(--color-muted);
   --color-code-bg: var(--color-dark-code);
+  --syn-comment: #8b949e;
+  --syn-keyword: #c586c0;
+  --syn-string: #89d185;
+  --syn-number: #79c0ff;
+  --syn-func: #d2a8ff;
 }
 
 /* TODO: Audit whether dimming every image in dark mode harms UI screenshots. */
 .dark-mode img {
-  background-color: var(--color-image-bg);
   opacity: 0.85;
 }
 
@@ -389,8 +419,10 @@ table.dataframe thead tr:not(:first-child) td {
   margin-left: 2em;
 }
 
-.post-list a {
+.post-list a,
+.post-list a:visited {
   color: var(--color-text-soft);
+  text-decoration: none;
 }
 
 .post-list a:hover {
@@ -415,24 +447,79 @@ table.dataframe thead tr:not(:first-child) td {
   margin-top: 0;
 }
 
+.post-meta a,
+.post-meta a:visited {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.post-meta a:hover {
+  color: var(--color-text);
+}
+
 .post-meta a:not(:first-child) {
   margin-left: 10px;
 }
 
-.post a:hover {
-  border-bottom: solid 1px var(--color-muted);
-}
-
 /* Syntax highlighting */
 div.highlight {
-  background-color: var(--color-surface);
+  background-color: var(--color-code-bg);
 }
 
 summary + .highlight {
   margin-top: var(--space-rhythm);
 }
 
-@media screen and (max-width: 769px) {
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cs,
+.highlight .cp {
+  color: var(--syn-comment);
+}
+
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt,
+.highlight .ow {
+  color: var(--syn-keyword);
+}
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sb,
+.highlight .sc,
+.highlight .sd,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sr {
+  color: var(--syn-string);
+}
+
+.highlight .m,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .kc,
+.highlight .no,
+.highlight .nb {
+  color: var(--syn-number);
+}
+
+.highlight .nf,
+.highlight .nc,
+.highlight .na,
+.highlight .nt {
+  color: var(--syn-func);
+}
+
+@media screen and (max-width: 768px) {
   table thead {
     border: none;
     clip: rect(0 0 0 0);

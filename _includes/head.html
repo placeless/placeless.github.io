@@ -1,5 +1,19 @@
 <head>
   <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem("lights");
+      } catch (e) {}
+      var dark =
+        saved === null
+          ? window.matchMedia("(prefers-color-scheme: dark)").matches
+          : saved === "false";
+      if (dark) document.documentElement.classList.add("dark-mode");
+    })();
+  </script>
   <title>
     {% if page.title %}{{ page.title | escape_once }}{% else %}{{ site.title |
     escape_once }}{% endif %}
@@ -14,5 +28,5 @@
     title="{{ site.title }}"
     href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}"
   />
-  {% seo %}
+  {% seo title=false %}
 </head>

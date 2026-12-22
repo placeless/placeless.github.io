@@ -1,4 +1,4 @@
-title: minefield
+title: 藤香扑鼻
 email: placeless@outlook.com
 author: "Jietang Xu"
 logo: "./apple-touch-icon.png"
@@ -27,3 +27,9 @@ plugins:
   - jekyll-redirect-from
 
 permalink: /blog/:title
+
+exclude:
+  - AGENTS.md
+  - docs/
+  - mise.toml
+  - README.md

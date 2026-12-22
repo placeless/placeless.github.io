@@ -3,6 +3,16 @@ layout: default
 ---
 
 <article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ site.title }}</h1>
+    <nav class="post-meta" aria-label="Site navigation">
+      {% include post-nav-projects.html %}
+      {% include post-nav-running.html %}
+      <a href="/feed.xml"><span><svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" height="13px" width="13px" aria-hidden="true"><circle cx="4" cy="12" r="1.2" fill="currentColor"/><path d="M3.5 7.5A5 5 0 0 1 8.5 12.5M3.5 3.5a9 9 0 0 1 9 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/></svg><span class="nav-label">RSS</span></span></a>
+      {% include post-nav-email.html %}
+      {% include post-nav-lights.html %}
+    </nav>
+  </header>
   <div class="post-content">
     {% for post in site.posts %}
       {% assign currentdate = post.date | date: "%Y" %}

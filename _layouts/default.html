@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-cmn-Hans">
+<html lang="{{ page.lang | default: site.lang | default: 'zh-cmn-Hans' }}">
   {% include head.html %}
 
   <body>
-    <div class="page-content" id="article">
+    <main class="page-content" id="article">
       <div class="wrapper">{{ content }}</div>
-    </div>
+    </main>
     <script>
       // open outbound links in new tab
       const origin = document.location.origin;
@@ -38,18 +38,17 @@
       }
 
       // dark mode
-      const lightsOn = localStorage.getItem("lights") === "true";
-      const useDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (useDark && !lightsOn) document.body.classList.add("dark-mode");
-
+      const root = document.documentElement;
       const toggleLights = document.getElementById("toggle-lights");
       if (toggleLights) {
-        toggleLights.setAttribute("aria-pressed", document.body.classList.contains("dark-mode"));
+        toggleLights.setAttribute("aria-pressed", String(root.classList.contains("dark-mode")));
         toggleLights.addEventListener("click", () => {
-          document.body.classList.toggle("dark-mode");
-          const hasClass = document.body.classList.contains("dark-mode");
-          localStorage.setItem("lights", !hasClass);
-          toggleLights.setAttribute("aria-pressed", hasClass);
+          root.classList.toggle("dark-mode");
+          const hasClass = root.classList.contains("dark-mode");
+          try {
+            localStorage.setItem("lights", String(!hasClass));
+          } catch (e) {}
+          toggleLights.setAttribute("aria-pressed", String(hasClass));
         });
       }
     </script>
